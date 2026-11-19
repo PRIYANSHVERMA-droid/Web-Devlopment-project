@@ -1,0 +1,49 @@
+/* =====================================================
+   1. GOOGLE FONTS
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap');
+
+
+/* =====================================================
+   2. ROOT VARIABLES
+===================================================== */
+
+:root {
+
+    /*main colors*/
+    --primary-color: #ffb515;
+    --primary-dark: #f5a400;
+    --primary-light: #ffd05a;
+
+    --background-color: #ffb515;
+    --card-color: #fff9ec;
+
+    /*text colors*/
+    --text-color: #252d3c;
+    --secondary-text: #737986;
+    --light-text: #ffffff;
+
+    /* Accent colors */
+    --blue: #3478ed;
+    --green: #13a77c;
+    --orange: #e99a16;
+    --purple: #9b45db;
+    --red: #ed4961;
+
+    /*Borders*/
+    --border-color: rgba(37, 45, 60, 0.08);
+
+    /* Shadows */
+    --card-shadow: 0 12px 35px rgba(120, 75, 0, 0.15);
+    --button-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+    /* border radius */
+    --radius-small: 12px;
+    --radius-medium: 22px;
+    --radus-large: 38px;
+
+    /*transition*/
+    --transition: 0.3s ease;
+    
+}
