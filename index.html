@@ -105,9 +105,151 @@
     </form>
 
 
+    <!-- Weather Error Message-->
+    <div
+         class="error-message"
+         id="weather-error"  
+         role="alert"
+         hidden>
+
+        <p id="weather-error-text></p>
+
+        <button type="button" id=""weather-retry-btn">
+            Try Again
+        </button>
+
+    </div>
 
 
+    <!-- Weather Loading -->
+    <div 
+         class="weather-loading"
+         id="weather-loading" 
+         role=""status"
+         hidden>
 
+         Loading weather information...
+
+    </div>
+
+    <!-- Main Weather Card -->
+     <article class="weather-card" id="weather-card">
+
+        <div class="weather-content">
+
+            <!-- Weather Information -->
+              <div class="weather-main">
+
+                        <p class="section-label">
+                            CURRENT WEATHER
+                        </p>
+
+                        <h2 id="city-name">
+                            Welcome to ForeKey
+                        </h2>
+
+                        <p class="weather-description" id="weather-description">
+                            Search for a city to see its weather.
+                        </p>
+
+                        <div class="temperature-container">
+
+                            <span class="temperature" id="temperature">
+                                --°C
+                            </span>
+
+                            <div class="temperature-details">
+
+                                <p>
+                                    H:
+                                    <span id="high-temperature">--°</span>
+                                </p>
+
+                                <p>
+                                    L:
+                                    <span id="low-temperature">--°</span>
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Weather Icon -->
+                    <div class="weather-icon-container">
+
+                        <div
+                            class="weather-icon"
+                            id="weather-icon"
+                            role="img"
+                            aria-label="Current weather icon">
+
+                            ☀️
+
+                        </div>
+
+                    </div>
+
+    
+ <!-- Weather Statistics -->
+                    <div class="weather-stats">
+
+                        <div class="weather-stat humidity-card">
+
+                            <span class="stat-icon" aria-hidden="true">
+                                💧
+                            </span>
+
+                            <p>Humidity</p>
+
+                            <strong id="humidity">
+                                --%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="weather-stat wind-card">
+
+                            <span class="stat-icon" aria-hidden="true">
+                                🌬️
+                            </span>
+
+                            <p>Wind</p>
+
+                            <strong id="wind-speed">
+                                -- km/h
+                            </strong>
+
+                        </div>
+
+
+                        <div class="weather-stat feels-card">
+
+                            <span class="stat-icon" aria-hidden="true">
+                                🌡️
+                            </span>
+
+                            <p>Feels Like</p>
+
+                            <strong id="feels-like">
+                                --°
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="weather-updated" id="weather-updated">
+                    Weather data will appear here.
+                </p>
+
+            </article>
+
+        </section>
 
 
 
