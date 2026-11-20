@@ -234,3 +234,109 @@ ul {
 /* =====================================================
    7. SEARCH FORM
 ===================================================== */
+
+.search-form {
+    display: flex;
+    align-items: stretch;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 25px;
+    border: 2px  solid transparent;
+    outline: none;
+    border-radius: 16px;
+    background: var(--card-color);
+    color: var(--text-color);
+    font-size: 16px;
+    font-weight: 600;
+    transition: border var(--transition), box-shadow var(--transition);
+
+}
+
+.search-form input::placeholder {
+    color: #9da1a9;
+    font-weight: 600;
+
+}
+
+.search-form input:focus {
+
+    border-color: var(--blue);
+
+    box-shadow: 0 0 0 4px rgba(52, 120, 237, 0.12);
+
+}
+
+
+/* Common Buttons */
+
+.btn {
+
+    padding: 14px 25px;
+
+    border-radius: 16px;
+
+    font-weight: 800;
+
+    font-size: 15px;
+
+    transition: transform var(--transition),
+                background var(--transition),
+                box-shadow var(--transition);
+
+}
+
+.btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--button-shadow);
+
+}
+
+.btn:active {
+
+    transform: scale(0.97);
+
+}
+
+
+/* Search Button */
+
+.btn-search {
+
+    background: white;
+
+    color: var(--text-color);
+
+    min-width: 110px;
+
+}
+
+
+/* Location Button */
+
+.btn-location {
+
+    background: rgba(110, 110, 110, 0.3);
+
+    color: white;
+
+    min-width: 155px;
+
+}
+
+.btn-location:hover {
+
+    background: rgba(110, 110, 110, 0.45);
+
+}
+
+
+/* =====================================================
+   8. WEATHER CARD
+===================================================== */
