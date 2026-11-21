@@ -10,6 +10,7 @@ import { getCachedWeather, setCachedWeather } from './storage.js';
 import {
     fetchWeatherByCity,
     fetchWeatherByCoords,
+    fetchWeatherByIpLocation,
     fetchForecastByCoordinates,
     fetchCitySuggestions
 } from './weather.js';
@@ -424,6 +425,45 @@ function getLocalPopularSuggestions(query) {
 }
 
 /**
+ * Automatically detects the user's current location on page startup
+ * (trying browser GPS first, then falling back to IP location if GPS is denied/unavailable)
+ * so the user immediately sees their local weather without having to click "Use Location".
+ */
+async function autoLoadCurrentLocationWeather() {
+    if (isFetchingWeather || !navigator.onLine) {
+        return;
+    }
+
+    lastWeatherAction = () => autoLoadCurrentLocationWeather();
+    setWeatherLoading(true);
+
+    try {
+        // 1. Try accurate browser GPS coordinates first
+        const coords = await getCurrentCoordinates(6000);
+        const weather = await fetchWeatherByCoords(coords.latitude, coords.longitude);
+        hideWeatherError();
+        setCachedWeather(weather);
+        renderWeatherToUI(weather);
+    } catch (gpsError) {
+        // 2. If GPS permission is denied or unavailable on startup, fall back to IP geolocation
+        try {
+            const ipWeather = await fetchWeatherByIpLocation();
+            hideWeatherError();
+            setCachedWeather(ipWeather);
+            renderWeatherToUI(ipWeather);
+        } catch (ipError) {
+            // Keep cached weather on screen if both fail silently on initial load
+            const cached = getCachedWeather();
+            if (cached) {
+                renderWeatherToUI(cached);
+            }
+        }
+    } finally {
+        setWeatherLoading(false);
+    }
+}
+
+/**
  * Initializes weather search form, live autocomplete suggestions, location button, and startup weather.
  */
 function initWeatherSection() {
@@ -526,10 +566,15 @@ function initWeatherSection() {
         });
     }
 
-    // Load cached weather on startup if available
+    // 1. Show cached weather immediately if available so the UI is never blank
     const cached = getCachedWeather();
     if (cached) {
         renderWeatherToUI(cached);
+    }
+
+    // 2. Automatically fetch live weather for the user's current location on page open
+    if (navigator.onLine && (searchForm || !cached)) {
+        autoLoadCurrentLocationWeather();
     }
 }
 

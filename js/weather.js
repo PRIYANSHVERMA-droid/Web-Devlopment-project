@@ -171,3 +171,29 @@ export async function fetchWeatherByCoords(latitude, longitude) {
     const place = await reverseGeocodeCoordinates(latitude, longitude);
     return fetchForecastByCoordinates(latitude, longitude, place.city, place.country);
 }
+
+/**
+ * Fallback helper: detects approximate user location via BigDataCloud client-side IP geolocation
+ * when browser GPS permission is not granted on startup, then fetches live Open-Meteo weather.
+ */
+export async function fetchWeatherByIpLocation() {
+    const url = 'https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=en';
+
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error('Unable to auto-detect your location.');
+    }
+
+    const data = await response.json();
+    const latitude = Number(data.latitude);
+    const longitude = Number(data.longitude);
+
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+        throw new Error('Could not determine location coordinates.');
+    }
+
+    const city = data.city || data.locality || data.principalSubdivision || 'Your Location';
+    const country = data.countryName || '';
+
+    return fetchForecastByCoordinates(latitude, longitude, city, country);
+}
