@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ForeKey Offline Arcade - Play Tic-Tac-Toe and Snake Classic anytime, even without internet.">
+    <meta name="theme-color" content="#0f1626">
+
+    <title>Offline Arcade Games | ForeKey</title>
+
+    <!-- Favicon & PWA Manifest -->
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/games.css">
+</head>
+<body class="theme-night arcade-page">
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="brand" aria-label="ForeKey Home">
+                <img src="assets/logo.png" alt="ForeKey Logo" class="logo" width="40" height="40">
+                <div class="brand-text">
+                    <h1>ForeKey</h1>
+                    <p>Offline Arcade</p>
+                </div>
+            </a>
+
+            <nav class="navigation" id="navigation">
+                <a href="index.html" class="nav-link">Weather</a>
+                <a href="typing.html" class="nav-link">Typing</a>
+                <a href="games.html" class="nav-link active">Games</a>
+                <a href="about.html" class="nav-link">About</a>
+            </nav>
+
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Offline Status Banner -->
+        <div class="connection-status" id="connection-status" role="status" aria-live="polite" hidden>
+            <span id="connection-message">⚡ YOU'RE OFFLINE, LET'S PLAY! — Offline Arcade Mode Active</span>
+        </div>
+
+        <!-- ================= GAMES SECTION ================= -->
+        <section class="games-section" id="games" style="margin-top: 20px;">
+            <div class="section-heading">
+                <h2>ForeKey <span style="color: #4b8df8;">Arcade</span></h2>
+                <p>Internet is gone, but the fun isn't. Choose a game to play!</p>
+            </div>
+
+            <!-- Game Selection -->
+            <div class="game-menu" id="game-menu">
+                <!-- Tic Tac Toe -->
+                <article class="game-card">
+                    <div class="game-icon" aria-hidden="true">❌</div>
+                    <h3>Tic-Tac-Toe</h3>
+                    <p>The classic 3×3 strategy game. Play against a friend offline.</p>
+                    <button type="button" class="btn game-start-btn" data-game="tic-tac-toe">
+                        Play Game
+                    </button>
+                </article>
+
+                <!-- Snake -->
+                <article class="game-card">
+                    <div class="game-icon" aria-hidden="true">🐍</div>
+                    <h3>Snake Classic</h3>
+                    <p>Eat food, grow your tail, avoid the walls, and beat your high score!</p>
+                    <button type="button" class="btn game-start-btn" data-game="snake">
+                        Play Game
+                    </button>
+                </article>
+            </div>
+
+            <!-- ================= TIC TAC TOE ================= -->
+            <div class="game-window" id="tic-tac-toe-window">
+                <div class="game-window-header">
+                    <h3>Tic-Tac-Toe</h3>
+                    <button type="button" class="game-close-btn" data-close-game aria-label="Close Tic-Tac-Toe">
+                        ✕
+                    </button>
+                </div>
+
+                <p class="game-message" id="tic-tac-toe-message" aria-live="polite">
+                    Player X's turn
+                </p>
+
+                <div class="tic-tac-toe-board" id="tic-tac-toe-board">
+                    <button type="button" class="tic-cell" data-cell="0" aria-label="Cell 1"></button>
+                    <button type="button" class="tic-cell" data-cell="1" aria-label="Cell 2"></button>
+                    <button type="button" class="tic-cell" data-cell="2" aria-label="Cell 3"></button>
+
+                    <button type="button" class="tic-cell" data-cell="3" aria-label="Cell 4"></button>
+                    <button type="button" class="tic-cell" data-cell="4" aria-label="Cell 5"></button>
+                    <button type="button" class="tic-cell" data-cell="5" aria-label="Cell 6"></button>
+
+                    <button type="button" class="tic-cell" data-cell="6" aria-label="Cell 7"></button>
+                    <button type="button" class="tic-cell" data-cell="7" aria-label="Cell 8"></button>
+                    <button type="button" class="tic-cell" data-cell="8" aria-label="Cell 9"></button>
+                </div>
+
+                <button type="button" class="btn game-reset-btn" id="reset-tic-tac-toe">
+                    Restart Game
+                </button>
+            </div>
+
+            <!-- ================= SNAKE GAME ================= -->
+            <div class="game-window" id="snake-window" hidden>
+                <div class="game-window-header">
+                    <h3>Snake Classic</h3>
+                    <button type="button" class="game-close-btn" data-close-game aria-label="Close Snake Game">
+                        ✕
+                    </button>
+                </div>
+
+                <div class="snake-info">
+                    <p>Score: <strong id="snake-score">0</strong></p>
+                    <p>Best: <strong id="snake-best-score">0</strong></p>
+                </div>
+
+                <canvas id="snake-canvas" width="400" height="400" aria-label="Snake game board">
+                    Your browser does not support HTML Canvas.
+                </canvas>
+
+                <p class="snake-message" id="snake-message" aria-live="polite">
+                    Press Start to play.
+                </p>
+
+                <div class="snake-controls">
+                    <button type="button" data-direction="up" aria-label="Move up">↑</button>
+                    <div class="snake-horizontal-controls">
+                        <button type="button" data-direction="left" aria-label="Move left">←</button>
+                        <button type="button" data-direction="down" aria-label="Move down">↓</button>
+                        <button type="button" data-direction="right" aria-label="Move right">→</button>
+                    </div>
+                </div>
+
+                <button type="button" class="btn game-reset-btn" id="start-snake">
+                    Start Game
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container">
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="index.html">Weather</a>
+                <a href="typing.html">Typing Test</a>
+                <a href="games.html">Offline Games</a>
+                <a href="about.html">About</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Use</a>
+            </nav>
+            <p>Made with ❤️ by Team ForeKey</p>
+            <p class="footer-tech">HTML5 &nbsp; CSS3 &nbsp; JAVASCRIPT</p>
+            <p class="footer-copyright">© 2026 ForeKey. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

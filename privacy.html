@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ForeKey Privacy Policy - Learn how ForeKey handles GPS coordinates, weather queries, and browser localStorage.">
+    <meta name="theme-color" content="#ffb515">
+
+    <title>Privacy Policy | ForeKey</title>
+
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/games.css">
+</head>
+<body class="theme-sunny">
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="brand" aria-label="ForeKey Home">
+                <img src="assets/logo.png" alt="ForeKey Logo" class="logo" width="40" height="40">
+                <div class="brand-text">
+                    <h1>ForeKey</h1>
+                    <p>Weather Powered Speed Test</p>
+                </div>
+            </a>
+
+            <nav class="navigation" id="navigation">
+                <a href="index.html" class="nav-link">Weather</a>
+                <a href="typing.html" class="nav-link">Typing</a>
+                <a href="games.html" class="nav-link">Games</a>
+                <a href="about.html" class="nav-link">About</a>
+            </nav>
+
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="connection-status" id="connection-status" role="status" aria-live="polite" hidden>
+            <span id="connection-message">You are currently offline.</span>
+        </div>
+
+        <div class="page-hero">
+            <h2>Privacy Policy</h2>
+            <p>Transparent, client-side only data handling with zero tracking or servers.</p>
+        </div>
+
+        <article class="info-card">
+            <h3>1. Overview & Zero-Server Architecture</h3>
+            <p>
+                <strong>ForeKey</strong> is a 100% client-side educational web application created as a First-Year B.Tech Computer Science & Engineering project. We do not operate any backend database, user account system, or analytics tracker.
+            </p>
+
+            <h3>2. Location Data (GPS Coordinates)</h3>
+            <p>
+                Location access is requested <strong>only</strong> when you explicitly click the <em>"Use Location"</em> button. Your browser's <code>navigator.geolocation</code> coordinates are sent directly over HTTPS to:
+            </p>
+            <ul>
+                <li><strong>Open-Meteo API</strong> (<code>api.open-meteo.com</code>) to retrieve the local weather forecast.</li>
+                <li><strong>BigDataCloud Reverse Geocoding API</strong> (<code>api.bigdatacloud.net</code>) to resolve a readable city name.</li>
+            </ul>
+            <p>
+                Your raw GPS coordinates are never stored on any external server by ForeKey and can be revoked at any time in your browser settings.
+            </p>
+
+            <h3>3. Local Browser Storage (localStorage & Cache API)</h3>
+            <p>
+                ForeKey stores three items locally inside your own browser's <code>localStorage</code> so the app remembers your progress and works offline:
+            </p>
+            <ul>
+                <li><code>forekey_best_wpm</code>: Your personal best typing speed in Words Per Minute.</li>
+                <li><code>forekey_snake_best</code>: Your highest score in the offline Snake game.</li>
+                <li><code>forekey_cached_weather</code>: The most recent weather report and timestamp so you can view cached weather and practice typing while offline.</li>
+            </ul>
+
+            <h3>4. Manage or Clear Your Local Data</h3>
+            <p>
+                You can erase all saved scores and cached weather data stored in your browser at any time using the button below:
+            </p>
+            <button type="button" class="btn game-reset-btn" id="clear-storage-btn">
+                Clear My Saved Data
+            </button>
+            <p id="clear-storage-status" style="margin-top: 10px; font-weight: 800; color: var(--green);" hidden>
+                ✓ All saved localStorage data has been cleared.
+            </p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="index.html">Weather</a>
+                <a href="typing.html">Typing Test</a>
+                <a href="games.html">Offline Games</a>
+                <a href="about.html">About</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Use</a>
+            </nav>
+            <p>Made with ❤️ by Team ForeKey</p>
+            <p class="footer-tech">HTML5 &nbsp; CSS3 &nbsp; JAVASCRIPT</p>
+            <p class="footer-copyright">© 2026 ForeKey. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module">
+        const clearBtn = document.getElementById('clear-storage-btn');
+        const statusMsg = document.getElementById('clear-storage-status');
+        if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+                try {
+                    localStorage.removeItem('forekey_best_wpm');
+                    localStorage.removeItem('forekey_snake_best');
+                    localStorage.removeItem('forekey_cached_weather');
+                } catch (e) {}
+                if (statusMsg) statusMsg.hidden = false;
+            });
+        }
+    </script>
+</body>
+</html>

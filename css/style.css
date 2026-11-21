@@ -1,8 +1,6 @@
 /* =====================================================
-   1. GOOGLE FONTS
+   1. GOOGLE FONTS (Loaded via <link> in index.html)
 ===================================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap');
 
 
 /* =====================================================
@@ -41,6 +39,7 @@
     /* border radius */
     --radius-small: 12px;
     --radius-medium: 22px;
+    --radius-large: 38px;
     --radus-large: 38px;
 
     /*transition*/
@@ -110,8 +109,9 @@ ul {
 
 /* Accessibility */
 
+.visually-hidden,
 .visualy-hidden {
-    position:absolute;
+    position: absolute;
     width: 1px;
     height: 1px;
     padding: 0;
@@ -140,15 +140,13 @@ ul {
 ===================================================== */
 
 .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    padding: 25px 0;
 }
 
 .header-container {
     display: flex;
-    align-items: space-between;
+    align-items: center;
+    justify-content: space-between;
     gap: 20px;
 }
 
@@ -182,8 +180,9 @@ ul {
     opacity: 0.8;
 }
 
-/* navagation */
+/* navigation */
 
+.navigation,
 .navagation {
     display: flex;
     align-items: center;
@@ -236,10 +235,67 @@ ul {
 ===================================================== */
 
 .search-form {
+    position: relative;
     display: flex;
     align-items: stretch;
     gap: 15px;
     margin-bottom: 30px;
+}
+
+/* City Autocomplete Suggestions Dropdown */
+.city-suggestions {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: min(100%, 645px);
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: var(--card-shadow);
+    padding: 8px;
+    z-index: 90;
+    max-height: 290px;
+    overflow-y: auto;
+}
+
+.city-suggestion-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.city-suggestion-item:hover,
+.city-suggestion-item.active {
+    background: rgba(52, 120, 237, 0.12);
+}
+
+.suggestion-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.suggestion-pin {
+    font-size: 16px;
+}
+
+.suggestion-city {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--text-color);
+}
+
+.suggestion-region {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--secondary-text);
+    text-align: right;
 }
 
 .search-form input {
@@ -340,6 +396,64 @@ ul {
 /* =====================================================
    8. WEATHER CARD
 ===================================================== */
+
+.weather-card {
+    background: var(--card-color);
+    border-radius: var(--radius-large);
+    padding: 35px 38px;
+    box-shadow: var(--card-shadow);
+}
+
+.weather-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1.3fr;
+    align-items: center;
+    gap: 25px;
+}
+
+.section-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--secondary-text);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.weather-main h2 {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.weather-description {
+    color: var(--secondary-text);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.temperature-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.temperature {
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.temperature-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: var(--secondary-text);
+    font-size: 14px;
+    font-weight: 700;
+}
 
 /* =====================================================
    9. WEATHER ICON
@@ -719,13 +833,15 @@ ul {
 
     font-weight: 800;
 
-    letter-spacing: 3px;
+    letter-spacing: 1.2px;
 
     line-height: 2.3;
 
     color: #a1a6b0;
 
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+
+    user-select: none;
 
 }
 
@@ -771,7 +887,7 @@ ul {
 
     min-height: 45px;
 
-    resize: vertical;
+    resize: none;
 
     padding: 12px 15px;
 
@@ -783,7 +899,7 @@ ul {
 
     color: var(--text-color);
 
-    font-size: 15px;
+    font-size: 16px;
 
     outline: none;
 
@@ -1270,12 +1386,37 @@ ul {
 
 .footer {
 
-    padding: 25px 0;
+    padding: 30px 0;
 
     text-align: center;
 
     color: white;
 
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 14px;
+}
+
+.footer-links a {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    opacity: 0.9;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    transition: opacity var(--transition), background var(--transition), transform var(--transition);
+}
+
+.footer-links a:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.26);
+    transform: translateY(-1px);
 }
 
 .footer p {
@@ -1304,6 +1445,139 @@ ul {
 
     opacity: 0.8;
 
+}
+
+/* =====================================================
+   24. OFFLINE ARCADE MODE & STANDALONE PAGES
+===================================================== */
+
+body.offline-arcade-mode,
+body.arcade-page {
+    --background-color: #0f1626 !important;
+    --card-color: #1a2336 !important;
+    --text-color: #f1f5f9 !important;
+    --secondary-text: #94a3b8 !important;
+    --border-color: rgba(255, 255, 255, 0.08) !important;
+    --card-shadow: 0 14px 38px rgba(0, 0, 0, 0.45) !important;
+    background: #0f1626 !important;
+    color: #f1f5f9 !important;
+}
+
+body.offline-arcade-mode .connection-status,
+body.arcade-page .connection-status {
+    background: linear-gradient(90deg, #f59e0b, #d97706);
+    color: #ffffff;
+    text-align: center;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
+}
+
+body.offline-arcade-mode .tic-cell,
+body.arcade-page .tic-cell {
+    background: #25314a;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #f1f5f9;
+}
+
+body.offline-arcade-mode .tic-cell:hover:not(:disabled),
+body.arcade-page .tic-cell:hover:not(:disabled) {
+    background: #2f3e5c;
+    border-color: var(--blue);
+}
+
+body.offline-arcade-mode .tic-cell.x,
+body.arcade-page .tic-cell.x {
+    color: #4b8df8;
+}
+
+body.offline-arcade-mode .tic-cell.o,
+body.arcade-page .tic-cell.o {
+    color: #f85c70;
+}
+
+body.offline-arcade-mode .tic-cell.win,
+body.arcade-page .tic-cell.win {
+    background: rgba(19, 167, 124, 0.22);
+    border-color: #13a77c;
+    color: #2ce5b1;
+}
+
+body.offline-arcade-mode .game-close-btn,
+body.arcade-page .game-close-btn,
+body.offline-arcade-mode .snake-controls button,
+body.arcade-page .snake-controls button {
+    background: #25314a;
+    color: #f1f5f9;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.offline-arcade-mode .game-start-btn,
+body.arcade-page .game-start-btn {
+    background: var(--blue);
+    color: #ffffff;
+}
+
+/* Info / Policy / About Pages */
+.page-hero {
+    text-align: center;
+    margin: 15px 0 30px;
+    color: #ffffff;
+}
+
+.page-hero h2 {
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 6px;
+}
+
+.page-hero p {
+    font-size: 15px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.info-card {
+    background: var(--card-color);
+    border-radius: var(--radius-large);
+    padding: 36px 40px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 28px;
+}
+
+.info-card h3 {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 12px;
+    color: var(--text-color);
+}
+
+.info-card p,
+.info-card li {
+    color: var(--secondary-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.info-card ul {
+    list-style: disc;
+    padding-left: 22px;
+    margin-bottom: 14px;
+}
+
+.weather-context-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 10px;
 }
 
 

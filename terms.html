@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ForeKey Terms of Use & Academic Project Disclaimer.">
+    <meta name="theme-color" content="#ffb515">
+
+    <title>Terms of Use | ForeKey</title>
+
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/games.css">
+</head>
+<body class="theme-sunny">
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="brand" aria-label="ForeKey Home">
+                <img src="assets/logo.png" alt="ForeKey Logo" class="logo" width="40" height="40">
+                <div class="brand-text">
+                    <h1>ForeKey</h1>
+                    <p>Weather Powered Speed Test</p>
+                </div>
+            </a>
+
+            <nav class="navigation" id="navigation">
+                <a href="index.html" class="nav-link">Weather</a>
+                <a href="typing.html" class="nav-link">Typing</a>
+                <a href="games.html" class="nav-link">Games</a>
+                <a href="about.html" class="nav-link">About</a>
+            </nav>
+
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="connection-status" id="connection-status" role="status" aria-live="polite" hidden>
+            <span id="connection-message">You are currently offline.</span>
+        </div>
+
+        <div class="page-hero">
+            <h2>Terms of Use</h2>
+            <p>Usage guidelines and disclaimers for the ForeKey web application.</p>
+        </div>
+
+        <article class="info-card">
+            <h3>1. Educational Purpose</h3>
+            <p>
+                ForeKey is built for academic and educational demonstration using vanilla HTML5, CSS3, and ES6 JavaScript modules. You are free to use the application to check city forecasts, practice typing speed, and play offline arcade games.
+            </p>
+
+            <h3>2. Weather Forecast Accuracy Disclaimer</h3>
+            <p>
+                Live meteorological data is provided courtesy of the open-source <strong>Open-Meteo API</strong>. While updated regularly, weather data is provided "as-is" for informational and typing-practice purposes and should not be relied upon for safety-critical or aviation decisions.
+            </p>
+
+            <h3>3. Offline Availability & Service Worker</h3>
+            <p>
+                ForeKey registers a browser Service Worker (<code>sw.js</code>) to cache static HTML, CSS, and JavaScript files so that the Arcade Games and cached typing passages continue functioning when your internet connection is unavailable.
+            </p>
+
+            <h3>4. Fair API Usage</h3>
+            <p>
+                Users agree not to send automated high-frequency scraping requests through the city search input beyond normal interactive usage.
+            </p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="index.html">Weather</a>
+                <a href="typing.html">Typing Test</a>
+                <a href="games.html">Offline Games</a>
+                <a href="about.html">About</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Use</a>
+            </nav>
+            <p>Made with ❤️ by Team ForeKey</p>
+            <p class="footer-tech">HTML5 &nbsp; CSS3 &nbsp; JAVASCRIPT</p>
+            <p class="footer-copyright">© 2026 ForeKey. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

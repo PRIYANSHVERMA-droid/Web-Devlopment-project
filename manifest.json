@@ -1,0 +1,13 @@
+{
+  "name": "ForeKey - Weather Powered Typing Test",
+  "short_name": "ForeKey",
+  "description": "A weather-powered typing speed test with offline games.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffb515",
+  "theme_color": "#ffb515",
+  "icons": [
+    { "src": "assets/logo.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/logo.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

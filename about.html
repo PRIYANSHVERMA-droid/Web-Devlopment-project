@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About ForeKey - How the Weather-Powered Typing Test, Dynamic Themes, and Offline Arcade work.">
+    <meta name="theme-color" content="#ffb515">
+
+    <title>About Project | ForeKey</title>
+
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/games.css">
+</head>
+<body class="theme-sunny">
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="brand" aria-label="ForeKey Home">
+                <img src="assets/logo.png" alt="ForeKey Logo" class="logo" width="40" height="40">
+                <div class="brand-text">
+                    <h1>ForeKey</h1>
+                    <p>Weather Powered Speed Test</p>
+                </div>
+            </a>
+
+            <nav class="navigation" id="navigation">
+                <a href="index.html" class="nav-link">Weather</a>
+                <a href="typing.html" class="nav-link">Typing</a>
+                <a href="games.html" class="nav-link">Games</a>
+                <a href="about.html" class="nav-link active">About</a>
+            </nav>
+
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="connection-status" id="connection-status" role="status" aria-live="polite" hidden>
+            <span id="connection-message">You are currently offline.</span>
+        </div>
+
+        <div class="page-hero">
+            <h2>About ForeKey</h2>
+            <p>Connecting live meteorology, typing ergonomics, and offline-first web engineering.</p>
+        </div>
+
+        <article class="info-card">
+            <h3>What is ForeKey?</h3>
+            <p>
+                <strong>ForeKey</strong> turns real-time local weather into an interactive typing speed test. Instead of typing static, repetitive lorem-ipsum sentences, every city you search generates a fresh typing passage describing its live temperature, sky condition, wind speed, humidity, and daily high/low range.
+            </p>
+
+            <h3>How the Typing Formulas Work</h3>
+            <ul>
+                <li><strong>Gross WPM</strong>: <code>Math.round((totalTyped / 5) / (elapsedSeconds / 60))</code> where every 5 characters count as 1 standard word.</li>
+                <li><strong>Accuracy (%)</strong>: <code>Math.round((correctChars / totalTyped) * 100)</code> evaluated live on every keystroke and Backspace.</li>
+                <li><strong>Score</strong>: <code>Math.round(wpm * (accuracy / 100) * 40)</code> rewarding both speed and precision.</li>
+            </ul>
+
+            <h3>Automatic Offline Arcade Mode</h3>
+            <p>
+                Whenever your device loses internet connectivity, ForeKey automatically switches into <strong>Offline Arcade Mode</strong>, presenting <strong>Tic-Tac-Toe</strong> and <strong>Snake Classic</strong> powered by our Service Worker app-shell cache (<code>forekey-v1</code>).
+            </p>
+
+            <h3>Technology Stack</h3>
+            <ul>
+                <li><strong>HTML5</strong>: Semantic elements, ARIA live regions, and HTML5 Canvas.</li>
+                <li><strong>CSS3</strong>: Custom properties (6 dynamic weather themes), CSS Grid, Flexbox, and responsive breakpoints.</li>
+                <li><strong>Vanilla ES6 JavaScript</strong>: Modular architecture with Fetch API, Geolocation API, LocalStorage, and Service Workers.</li>
+            </ul>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="index.html">Weather</a>
+                <a href="typing.html">Typing Test</a>
+                <a href="games.html">Offline Games</a>
+                <a href="about.html">About</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Use</a>
+            </nav>
+            <p>Made with ❤️ by Team ForeKey</p>
+            <p class="footer-tech">HTML5 &nbsp; CSS3 &nbsp; JAVASCRIPT</p>
+            <p class="footer-copyright">© 2026 ForeKey. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
